@@ -4,6 +4,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\TodoController;
+use App\Http\Controllers\UserController;
+use App\Http\Middleware\AdminMiddleware;
 
 /*
 |--------------------------------------------------------------------------
@@ -34,6 +36,13 @@ Route::middleware(['auth:sanctum', 'api.json'])->group(function () {
     Route::put('/todos/{todo}', [TodoController::class, 'update']);
     Route::patch('/todos/{todo}', [TodoController::class, 'update']);
     Route::delete('/todos/{todo}', [TodoController::class, 'destroy']);
+
+    /**
+     * 管理者用
+     */
+    Route::middleware(AdminMiddleware::class)->group(function () {
+        Route::get('/admin/users', [UserController::class, 'index']);
+    });
 });
 
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
