@@ -48,6 +48,9 @@ php artisan test --testsuite=Unit
 
 # 特定のテスト
 php artisan test --filter test_todo_index_returns_paginated_todos
+
+# マイグレーション実行
+docker compose exec app php artisan migrate
 ```
 
 ## GitHub
